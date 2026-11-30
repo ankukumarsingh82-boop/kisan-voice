@@ -230,3 +230,52 @@ export function interpretCorrection(c: CaseData, text: string): Facts | null {
   }
   return null;
 }
+
+// Contextual answers do not need a model to guess facts. Preserve the actual
+// spoken script; unfamiliar multi-fact sentences still go to structured NLU.
+export function interpretContext(c: CaseData, text: string) {
+  const q = nextQuestion(c);
+  if (c.state !== "intake" || c.pending || !q) return undefined;
+  const t = text
+    .trim()
+    .replace(/[।.!?]+$/g, "")
+    .trim();
+  if (/^(पता नहीं|मालूम नहीं|नहीं पता|unknown|unsure)$/i.test(t))
+    return { fields: { [q.key]: null }, ambiguous: false };
+  if (
+    [
+      "land_access",
+      "crop",
+      "land_unit",
+      "land_area",
+      "requested_amount",
+    ].includes(q.key)
+  ) {
+    if (/या|\bor\b|शायद|लगभग|\.\.\./i.test(t))
+      return { fields: {}, ambiguous: true };
+    const p = interpretFixture(c, t);
+    if (!p.ambiguous && p.fields[q.key] !== null) return p;
+  }
+  if (q.key === "state") {
+    if (/बिहार|bihar/i.test(t))
+      return { fields: { state: "Bihar" }, ambiguous: false };
+    if (/उत्तर प्रदेश|uttar pradesh/i.test(t))
+      return { fields: { state: "Uttar Pradesh" }, ambiguous: false };
+  }
+  if (
+    ["name", "district", "village", "season", "purpose"].includes(q.key) &&
+    t.length <= 160 &&
+    !/\?|क्या|कौन|\band\b| और |शायद|नहीं पता/.test(t)
+  ) {
+    const clean = t
+      .replace(
+        /^(?:मेरा नाम|हमार नाम|हमारा नाम|मेरा जिला|हमारा जिला|मेरे जिले का नाम|मेरा गाँव|मेरा गांव|हमारा गाँव|हमारा गांव|गाँव का नाम|गांव का नाम|जिले का नाम|जिला|गाँव|गांव|my name is|i am|i'm)\s*/i,
+        "",
+      )
+      .replace(/\s+(?:है|हूँ|हूं|बा|बानी)$/i, "")
+      .trim();
+    if (clean && clean.split(/\s+/).length <= 8)
+      return { fields: { [q.key]: clean }, ambiguous: false };
+  }
+  return undefined;
+}

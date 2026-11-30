@@ -4,11 +4,11 @@ Environment: macOS ARM64, Node 20.18.3, Next.js 16.4.6, Vitest 4.1.12, Playwrigh
 
 ## Verification results
 
-- `npm test`: **73 passed**, 3 files. Includes domain, route-handler integration, and provider contract tests using mocked HTTP transport.
+- `npm test`: **88 passed**, 4 files. Includes domain, route-handler integration, shared conversational controller, asynchronous OCR, and provider contract tests using mocked HTTP transport.
 - `npm run typecheck`: **passed**.
 - `npm run build`: **passed** (optimized production build).
 - `npm audit`: **0 known vulnerabilities** in the resolved dependency tree at verification time.
-- Final production-mode browser suite: **26 passed** in 20.1 seconds. Desktop 1280×720 and mobile 360×800. Both complete journeys, retry/reconciliation, private resume, corrections, mocked audio recovery, axe checks and reflow pass against the optimized build.
+- Production-mode browser suite: **34 passed**. Desktop and mobile cover both original journeys plus the voice home, conversational text fallback, camera refusal, upload offering, accessibility and private resume. Provider-dependent hardware quality is evaluated separately below.
 
 ## Specification 08 mapping
 
@@ -65,12 +65,19 @@ Additional checks cover CSRF, retention cleanup, temporary-case deletion, origin
 ## Manual and external checks
 
 - **Passed:** local in-app browser smoke check of the mobile UI, sample answer, explicit confirmation, and next question.
-- **Not run:** actual provider-backed speech/interpretation with account credentials; human microphone speech, Hindi/Bhojpuri/Maithili intelligibility, wind/traffic recognition and measured provider latency. Mocked browser speech is not evidence of live audio quality.
-- **Not implemented:** general OCR and authenticity verification; no OCR accuracy claim.
+- **Passed live service checks:** Sarvam speech synthesis, structured chat access, Document AI capabilities and extraction of a processed synthetic photo (name and village read back by the actual application). These checks use synthetic data and recorded test input.
+- **Not run:** human microphone speech, Android/iPhone physical camera QA, Hindi/Bhojpuri/Maithili intelligibility and wind/traffic recognition. Mocked browser speech and synthetic recordings are not evidence of human dialect quality.
+- **Not implemented:** document authenticity verification; no OCR accuracy benchmark claim.
 - **Not independently verified:** current scheme applicability and official source contents. Dated supplied seeds are visibly demonstration guidance.
 - Automated axe checks supplement manual focus, labels and readability review; they do not establish complete accessibility compliance.
 
 No result above implies a real application, booking, complaint, benefit approval or payment.
+
+## Voice-led upgrade
+
+The default page is a conversation; the existing helper UI moved to `/details`. Added tests cover voice-bound permission playback, early/interrupted completion refusal, request replay, stale live transcription, new-photo/PDF preparation, asynchronous extraction and user confirmation, case isolation, voice-directed camera commands, tenant referrals, provisional appointments and rescheduling. The 26 original browser regressions remain; 8 new desktop/mobile checks exercise the default conversation page. Automated suites require no provider keys or external calls.
+
+Self-hosted VAD was separately started in Chromium with a granted test microphone stream; the app synthesized its actual prompt and returned to listening without another click. This is a browser/service integration check, not human microphone QA. Live speech and media results are recorded separately from the automated test counts.
 
 ## Azure deployment changes
 

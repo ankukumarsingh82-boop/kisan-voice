@@ -1,6 +1,6 @@
 # Kisan Voice — working prototype
 
-A Hindi-first farmer assistance app built with Next.js, TypeScript and SQLite. Includes synthetic document checks, versioned consent, simulated PM-KISAN submissions, KCC preparation, and assisted follow-up.
+A Hindi-first farmer assistance app built with Next.js, TypeScript and SQLite. The conversation home supports hands-free Sarvam speech, voice-guided camera capture, new-photo/PDF extraction, spoken draft review and scoped permissions. PM-KISAN submissions, KCC appointments and referrals remain simulated.
 
 - **Azure demo:** [Open Kisan Voice](https://kisan-voice-anku82.azurewebsites.net)
 - **Local setup and demo script:** [Runbook](docs/RUNBOOK.md)
@@ -14,7 +14,9 @@ npm run db:seed
 npm run dev
 ```
 
-All applications, appointments, receipts and referrals are simulated. Never upload real identity or bank documents. Live provider speech is optional and has not been evaluated with real devices/dialects.
+The home page is the voice-led experience; `/details` retains the detailed/helper interface. Without provider keys, explicitly labelled text and fixture workflows still run locally. Set `VOICE_PROVIDER`, `LLM_PROVIDER`, and `OCR_PROVIDER` to `sarvam`, and configure `SARVAM_API_KEY` on the server for live services. See [voice setup and verification](docs/VOICE.md).
+
+All applications, appointments, receipts and referrals are simulated. Never upload real identity or bank documents. Real-device speech quality and Bhojpuri comprehension need separate human validation.
 
 ---
 

@@ -28,6 +28,8 @@ import { identifyUpload } from "@/server/uploads";
 import { nextQuestion } from "@/server/questions";
 import { profiles } from "../../../../data/fixtures";
 import type { CaseData, Facts } from "@/server/types";
+import { voiceEndpoint } from "@/server/voice-api";
+import { capabilities } from "@/server/sarvam";
 export const runtime = "nodejs";
 const rates = new Map<string, { at: number; count: number }>();
 function rate(id: string) {
@@ -93,6 +95,8 @@ async function api(req: NextRequest) {
       503,
     );
   const path = req.nextUrl.pathname.slice(5).split("/").filter(Boolean);
+  if (path.length === 1 && path[0] === "capabilities" && req.method === "GET")
+    return reply(capabilities());
   if (path.length === 1 && path[0] === "health" && req.method === "GET") {
     sql.prepare("SELECT 1").get();
     return reply({ status: "ok", mode: "demo" });
@@ -141,7 +145,7 @@ async function api(req: NextRequest) {
   rate(session.id);
   if (path[0] === "session" && path[1] === "resume" && req.method === "POST") {
     const b = z
-      .object({ private: z.literal(true), profile: z.string() })
+      .object({ private: z.literal(true), profile: z.string().optional() })
       .parse(await req.json());
     if (!session.activeCase)
       throw new DomainError(
@@ -153,7 +157,11 @@ async function api(req: NextRequest) {
       .from(cases)
       .where(eq(cases.id, session.activeCase))
       .get();
-    if (!row || row.sessionId !== session.id || row.data.profile !== b.profile)
+    if (
+      !row ||
+      row.sessionId !== session.id ||
+      (b.profile !== undefined && row.data.profile !== b.profile)
+    )
       throw new DomainError(
         "unauthorized",
         "That fictional profile has no active case in this session.",
@@ -208,6 +216,8 @@ async function api(req: NextRequest) {
     operator(req);
     return reply({ operator: true });
   }
+  const voiceResponse = await voiceEndpoint(req, path, session);
+  if (voiceResponse) return voiceResponse;
   if (
     req.method === "GET" &&
     path[2] !== "visits" &&
@@ -282,7 +292,11 @@ async function api(req: NextRequest) {
     loadCase(b.caseId, session.id);
     const audio = await speak(b.text);
     return new NextResponse(audio, {
-      headers: { "Content-Type": "audio/mpeg", "Cache-Control": "no-store" },
+      headers: {
+        "Content-Type":
+          process.env.VOICE_PROVIDER === "sarvam" ? "audio/wav" : "audio/mpeg",
+        "Cache-Control": "no-store",
+      },
     });
   }
   if (path[0] !== "cases" || !path[1])
@@ -336,7 +350,7 @@ async function api(req: NextRequest) {
     typeof b.text === "string" &&
     !interpretCorrection(c, b.text) &&
     b.sample !== true &&
-    process.env.LLM_PROVIDER === "openai" &&
+    ["openai", "sarvam"].includes(process.env.LLM_PROVIDER || "") &&
     c.state === "intake" &&
     !c.pending &&
     !/^(stop|pause|repeat|help|cancel|रुको|दोहराओ|मदद)$/i.test(b.text.trim())
@@ -516,6 +530,7 @@ async function api(req: NextRequest) {
         break;
       }
       case "preferences":
+        engine.invalidate(c);
         c.language = z.enum(["hi", "bho", "mai"]).parse(b.language);
         engine.event(c, "language_preference", c.language);
         break;
@@ -633,6 +648,8 @@ async function api(req: NextRequest) {
           Object.assign(c, fresh);
           sql.prepare("DELETE FROM operations WHERE case_id=?").run(c.id);
           sql.prepare("DELETE FROM audit_events WHERE case_id=?").run(c.id);
+          sql.prepare("DELETE FROM document_jobs WHERE case_id=?").run(c.id);
+          sql.prepare("DELETE FROM voice_playbacks WHERE case_id=?").run(c.id);
         } else if (b.operation === "fault") {
           c.fault = z
             .enum([

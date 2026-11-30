@@ -36,6 +36,7 @@ function connect() {
   db.pragma(`journal_mode = ${journalMode}`);
   db.pragma("busy_timeout = 5000");
   db.exec(readFileSync(resolve("db/migrations/0001_initial.sql"), "utf8"));
+  db.exec(readFileSync(resolve("db/migrations/0002_voice.sql"), "utf8"));
   return db;
 }
 export const sql = globalDb.kisanSql || connect();

@@ -10,7 +10,7 @@ async function openControls(page: Page) {
   await control.click();
 }
 async function scenario(page: Page, key = "ANITA_ONLINE") {
-  await page.goto("/");
+  await page.goto("/details");
   await expect(
     page.getByRole("button", { name: "Start a conversation" }),
   ).toBeEnabled();
@@ -129,7 +129,7 @@ test("T24 timeout reconciles one receipt without a second send", async ({
 test("T30 missing speech is explicit and the text path survives", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/details");
   await page.getByRole("button", { name: "Start a conversation" }).click();
   await page.getByLabel(/Permit audio processing/).check();
   await page.getByRole("button", { name: "Start microphone" }).click();
@@ -175,7 +175,7 @@ test("T35 no matching scheme has a practical helper option", async ({
 test("welcome and farmer document screen meet WCAG 2 AA automated checks", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/details");
   await expect(
     page.getByRole("button", { name: "Start a conversation" }),
   ).toBeEnabled();
@@ -190,7 +190,7 @@ test("welcome and farmer document screen meet WCAG 2 AA automated checks", async
   expect(a.violations).toEqual([]);
 });
 test("layout reflows without horizontal scrolling", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/details");
   await expect(
     page.getByRole("button", { name: "Start a conversation" }),
   ).toBeEnabled();
@@ -227,7 +227,7 @@ test("T30 microphone denial preserves the case (mocked permission)", async ({
     data.provider.voice = "openai";
     await route.fulfill({ response, json: data });
   });
-  await page.goto("/");
+  await page.goto("/details");
   await page.getByRole("button", { name: "Start a conversation" }).click();
   await page.getByLabel(/Permit audio processing/).check();
   await page.getByRole("button", { name: "Start microphone" }).click();
@@ -256,7 +256,7 @@ test("T34 interrupting stops spoken playback (mocked browser speech)", async ({
       constructor(public text: string) {}
     };
   });
-  await page.goto("/");
+  await page.goto("/details");
   await page.getByRole("button", { name: "Start a conversation" }).click();
   await page.getByLabel(/Permit audio processing/).check();
   await page.getByRole("button", { name: "Enable spoken responses" }).click();

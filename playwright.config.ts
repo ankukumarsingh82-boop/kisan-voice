@@ -16,7 +16,15 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "npm run dev",
+    command:
+      process.env.CI || process.env.PLAYWRIGHT_PRODUCTION
+        ? "npm run start"
+        : "npm run dev",
+    env: {
+      VOICE_PROVIDER: "fixture",
+      LLM_PROVIDER: "fixture",
+      OCR_PROVIDER: "fixture",
+    },
     url: "http://127.0.0.1:3000",
     reuseExistingServer: !process.env.CI,
     timeout: 120000,

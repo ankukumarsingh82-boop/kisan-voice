@@ -42,6 +42,7 @@ export type Doc = {
   quality: "clear" | "blurred";
   provider: string;
   createdAt: string;
+  provenance?: { jobId: string; annotations: unknown };
 };
 export type Issue = {
   id: string;
@@ -170,6 +171,55 @@ export type CaseData = {
   keepCase: boolean;
   privacy: boolean;
   clarificationDraft?: string;
+  agent?: AgentContext;
+};
+export type DocumentRole =
+  | "DEMO_ID_CARD"
+  | "DEMO_LAND_RECORD"
+  | "DEMO_BANK_REFERENCE"
+  | "DEMO_CULTIVATION_NOTE";
+export type AgentContext = {
+  correctionField?: "name";
+  stage?:
+    | "camera_ready"
+    | "photo_review"
+    | "upload_ready"
+    | "processing"
+    | "evidence_review"
+    | "slot_confirm"
+    | "visit_change"
+    | "report"
+    | "report_confirm"
+    | "referral_confirm"
+    | "delete_confirm";
+  documentRole?: DocumentRole;
+  documentConsent?: boolean;
+  method?: "camera" | "upload";
+  jobId?: string;
+  selectedSlotId?: string;
+  skipped?: string[];
+  report?: Record<string, string | boolean>;
+  reportIndex?: number;
+  notice?: string;
+  slow?: boolean;
+  uiAction?: NonNullable<AgentInstruction["uiAction"]>["type"];
+};
+export type AgentInstruction = {
+  promptId: string;
+  spokenText: string;
+  language: "hi-IN";
+  awaiting: string;
+  commands: string[];
+  critical: boolean;
+  uiAction?: {
+    id: string;
+    type:
+      | "open_camera"
+      | "capture"
+      | "open_upload"
+      | "upload_document"
+      | "close_camera";
+  };
 };
 export type Question = {
   key: string;

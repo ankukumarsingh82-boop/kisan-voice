@@ -3,10 +3,10 @@
 | Capability | Delivered behavior |
 | --- | --- |
 | Intake and screening | Deterministic local rules and confirmed structured facts; uncertainty and stale-rule handling |
-| Speech input | Genuine browser microphone + optional server transcription; labelled sample/text fallback without credentials |
-| Speech output | Optional provider audio; supported browser Hindi voice fallback; captions always available |
-| Natural language | Local demonstration interpreter; optional structured-output provider; backend validates fields |
-| Documents | Real provided PNGs and validated image upload; explicitly labelled fixture extraction, not arbitrary-photo OCR |
+| Speech input | Automatic locally hosted VAD + Sarvam transcription in the conversation home; explicit text fallback without credentials |
+| Speech output | Prompt-bound Sarvam Hindi audio, interruption and tracked playback; local recorded recovery messages; captions always available |
+| Natural language | Contextual answer parsing and schema-validated Sarvam interpretation; backend owns decisions and scoped actions |
+| Documents | Voice-guided camera, JPEG/PNG/WebP/PDF validation and Sarvam extraction jobs for new synthetic images/PDFs; fixture lookup remains in no-key mode |
 | Discrepancies | Real local comparison, unresolved blockers and replacement-evidence provenance |
 | Draft | Immutable version/hash, original units and printable provisional packet |
 | Online application | Local simulator only; distinct current approvals and one idempotent DEMO receipt |
@@ -15,6 +15,7 @@
 | Private resume | Session/profile scope, explicit privacy gate, inactivity lock and retention cleanup; not production authentication |
 | Government/bank approval or money | Not implemented |
 | Notifications, messages, carrier calls, complaints | Not sent |
-| Real OCR and dialect accuracy | Not validated; no quality claim |
+| Live OCR | Sarvam extraction of a new processed synthetic photo checked; extraction is not document authenticity verification |
+| Dialect accuracy | Human Bhojpuri and mobile-device quality not validated; Hindi replies, experimental Bhojpuri recognition |
 
 Live speech provider QA is conditional on credentials and a microphone. It must be reported as not run when unavailable, rather than inferred from automated text or fixture tests.

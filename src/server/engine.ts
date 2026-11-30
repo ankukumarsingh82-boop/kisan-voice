@@ -8,6 +8,7 @@ import { rules } from "../../data/schemes";
 import { digest, DomainError } from "./db";
 import { nextQuestion } from "./questions";
 import type { Assessment, CaseData, Facts, Scope, State, Slot } from "./types";
+import { agentInstruction } from "./agent-view";
 const now = () => new Date().toISOString();
 export const scopes: Scope[] = [
   "review_details",
@@ -16,11 +17,11 @@ export const scopes: Scope[] = [
 ];
 export const scopeText: Record<Scope, string> = {
   review_details:
-    "Are the details in this exact demonstration draft correct? · क्या इस डेमो आवेदन की जानकारी सही है?",
+    "पहली अनुमति। अभी सुनाए गए इसी डेमो आवेदन की जानकारी क्या सही है? साफ़ हाँ या नहीं कहिए।",
   share_and_declarations:
-    "May this draft be shared with the local demo simulator for registration screening? Nothing goes to a real portal. · क्या इस डेमो जानकारी को स्थानीय सिम्युलेटर में साझा करने की अनुमति है?",
+    "दूसरी अनुमति। क्या इसी डेमो आवेदन की जानकारी स्थानीय सिम्युलेटर में जाँच के लिए साझा करूँ? किसी सरकारी पोर्टल पर कुछ नहीं जाएगा। साफ़ हाँ या नहीं कहिए।",
   submit_now:
-    "May I send this demo application now? This is a simulation, not an official application. · क्या मैं अभी यह डेमो आवेदन भेज दूँ?",
+    "तीसरी और अंतिम अनुमति। क्या मैं इसी डेमो आवेदन को अभी भेज दूँ? यह केवल अभ्यास है, असली सरकारी आवेदन नहीं। साफ़ हाँ या नहीं कहिए।",
 };
 const transitions: Record<State, State[]> = {
   new: ["intake", "paused", "cancelled"],
@@ -394,6 +395,16 @@ export function addDocument(c: CaseData, fixture: string, consent: boolean) {
 }
 export function invalidate(c: CaseData) {
   for (const consent of c.consents) consent.status = "revoked";
+  if (c.agent) {
+    c.agent.documentConsent = false;
+    c.agent.uiAction = undefined;
+    if (
+      ["camera_ready", "upload_ready", "photo_review"].includes(
+        c.agent.stage || "",
+      )
+    )
+      c.agent.stage = undefined;
+  }
 }
 export function buildDraft(c: CaseData) {
   if (c.state !== "document_review")
@@ -492,6 +503,7 @@ export function confirmation(c: CaseData, sessionId: string) {
       x.status === "approved" &&
       x.draftId === draft.id &&
       x.sessionId === sessionId &&
+      x.promptHash === digest(scopeText[x.scope]) &&
       Date.now() - new Date(x.createdAt).getTime() < 600000,
   );
   const scope = scopes.find((s) => !approved.some((x) => x.scope === s));
@@ -607,7 +619,8 @@ export function submit(
       x.draftId === draft.id &&
       x.hash === draft.hash &&
       x.sessionId === sessionId &&
-      x.profile === c.profile,
+      x.profile === c.profile &&
+      x.promptHash === digest(scopeText[x.scope]),
   );
   if (!scopes.every((s) => cons.some((x) => x.scope === s)))
     throw new DomainError(
@@ -908,8 +921,12 @@ export function view(c: CaseData, sessionId: string) {
     provider: {
       voice: process.env.VOICE_PROVIDER || "fixture",
       interpretation: process.env.LLM_PROVIDER || "fixture",
-      ocr: "fixture extraction — not OCR",
+      ocr:
+        process.env.OCR_PROVIDER === "sarvam"
+          ? "Sarvam Document AI — not authenticity verification"
+          : "fixture extraction — not OCR",
     },
     allowedActions: transitions[c.state],
+    agentInstruction: agentInstruction(c, confirmation(c, sessionId)),
   };
 }

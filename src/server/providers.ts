@@ -3,6 +3,7 @@ import { DomainError } from "./db";
 import { safeText, validateFacts } from "./interpreter";
 import { nextQuestion } from "./questions";
 import type { CaseData } from "./types";
+import { sarvamTranscribe, sarvamSpeak, sarvamInterpret } from "./sarvam";
 async function call(path: string, body: BodyInit, json = true) {
   const key = process.env.OPENAI_API_KEY;
   if (!key)
@@ -32,6 +33,8 @@ async function call(path: string, body: BodyInit, json = true) {
   }
 }
 export async function transcribe(file: File, language: string) {
+  if (process.env.VOICE_PROVIDER === "sarvam")
+    return sarvamTranscribe(file, language);
   if (process.env.VOICE_PROVIDER !== "openai")
     throw new DomainError(
       "provider_unavailable",
@@ -82,6 +85,13 @@ export async function transcribe(file: File, language: string) {
   };
 }
 export async function speak(text: string) {
+  if (process.env.VOICE_PROVIDER === "sarvam") {
+    const result = await sarvamSpeak(text);
+    return result.audio.buffer.slice(
+      result.audio.byteOffset,
+      result.audio.byteOffset + result.audio.byteLength,
+    ) as ArrayBuffer;
+  }
   safeText(text);
   const model = process.env.OPENAI_TTS_MODEL;
   if (process.env.VOICE_PROVIDER !== "openai" || !model)
@@ -102,6 +112,8 @@ export async function speak(text: string) {
   return response.arrayBuffer();
 }
 export async function interpret(c: CaseData, text: string) {
+  if (process.env.LLM_PROVIDER === "sarvam")
+    return sarvamInterpret(c, text, []);
   safeText(text);
   const model = process.env.OPENAI_TEXT_MODEL;
   if (!model)

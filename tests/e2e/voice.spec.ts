@@ -1,0 +1,95 @@
+import { test, expect, type Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+async function seed(page: Page, profile = "ANITA_ONLINE") {
+  await page.goto("/");
+  await page.request.post("/api/session", { data: {} });
+  await page.request.post("/api/cases", {
+    data: { profile, fixture: true, consent: true },
+    headers: { "x-demo-token": "local-demo-only" },
+  });
+  await page.reload();
+  await page
+    .getByRole("button", { name: "बोलने में दिक्कत? लिखकर बात करें" })
+    .click();
+  await expect(page.getByLabel("अपना जवाब लिखें")).toBeVisible();
+}
+async function say(page: Page, text: string) {
+  await page.getByLabel("अपना जवाब लिखें").fill(text);
+  const r = page.waitForResponse((x) => x.url().endsWith("/agent-turns"));
+  await page.getByRole("button", { name: "जवाब भेजें" }).click();
+  await r;
+}
+test("voice home has Hindi controls, no reflow, keyboard access and axe coverage", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(
+    page.getByRole("button", { name: "बात शुरू करें", exact: true }),
+  ).toBeEnabled();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  expect(
+    (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze())
+      .violations,
+  ).toEqual([]);
+  const targets = await page
+    .locator(".voice-home button:visible,.voice-home a:visible")
+    .evaluateAll((nodes) => nodes.map((n) => n.getBoundingClientRect().height));
+  expect(targets.every((h) => h >= 48)).toBe(true);
+  await page.screenshot({
+    path: `.local/voice-home-${test.info().project.name}.png`,
+    fullPage: true,
+  });
+});
+test("unconfigured speech is explicit and the labelled text fallback progresses by conversation", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "बात शुरू करें", exact: true })
+    .click();
+  await expect(page.locator(".vh-error")).toContainText("लाइव आवाज़ की सेवा");
+  await page
+    .getByRole("button", { name: "बोलने में दिक्कत? लिखकर बात करें" })
+    .click();
+  await say(page, "PM KISAN support");
+  await expect(page.locator(".vh-caption")).toContainText("क्या यह सही है");
+  await say(page, "हाँ");
+  await expect(page.locator(".vh-caption")).toContainText("नाम");
+});
+test("camera refusal offers an upload path without losing the case", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    navigator.mediaDevices.getUserMedia = async () => {
+      throw new DOMException("denied", "NotAllowedError");
+    };
+  });
+  await seed(page);
+  await say(page, "आगे चलो");
+  await say(page, "हाँ");
+  await expect(page.locator(".vh-error")).toContainText("कैमरे की अनुमति");
+  await say(page, "अपलोड");
+  await expect(
+    page.getByRole("button", { name: /फोटो या PDF चुनें/ }),
+  ).toBeVisible();
+  await expect(page.locator(".vh-caption")).toContainText("एक बार");
+});
+test("spoken controller books a provisional visit; pause privately gates reload", async ({
+  page,
+}) => {
+  await seed(page, "RAM_KCC_MISMATCH");
+  await say(page, "आगे चलो");
+  for (const word of ["नहीं है", "नहीं है", "हाँ", "हाँ", "तीसरा", "हाँ"])
+    await say(page, word);
+  await expect(page.locator(".vh-receipt")).toContainText("DEMO-VISIT-");
+  await page.getByRole("button", { name: "बात रोकें" }).click();
+  await page.reload();
+  await expect(page.locator(".vh-caption")).not.toContainText("Ram");
+  await expect(
+    page.getByRole("button", { name: "निजी जगह में बात जारी करें" }),
+  ).toBeVisible();
+});

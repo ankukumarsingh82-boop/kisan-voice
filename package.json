@@ -11,14 +11,18 @@
     "test:e2e": "playwright test",
     "db:seed": "tsx scripts/seed.ts",
     "db:reset": "tsx scripts/seed.ts --reset",
-    "fixtures": "tsx scripts/fixtures.ts"
+    "fixtures": "tsx scripts/fixtures.ts",
+    "postinstall": "node scripts/voice-assets.mjs",
+    "voice:assets": "node scripts/voice-assets.mjs"
   },
   "dependencies": {
+    "@ricky0123/vad-web": "^0.0.31",
     "@tailwindcss/postcss": "4.1.18",
     "better-sqlite3": "11.10.0",
     "drizzle-orm": "^0.45.4",
     "lucide-react": "^0.468.0",
     "next": "16.4.6",
+    "pdf-lib": "^1.17.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "sharp": "^0.35.6",
