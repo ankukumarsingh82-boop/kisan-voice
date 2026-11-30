@@ -1,0 +1,12 @@
+{
+  "video_decode": "passed: complete audio/video decode with FFmpeg -xerror",
+  "video_duration_seconds": 136.22,
+  "under_3_minutes": true,
+  "audio_peak_dbfs": -1.9,
+  "audio_listening_review": "not_performed",
+  "visual_review": "18 encoded frames spanning every chapter, all core outcomes and ending; no clipping/caption collisions observed",
+  "caption_alignment": "346/346 approved spoken tokens match provider word timestamps; ordered non-overlapping cues",
+  "pdf_pages": 11,
+  "pdf_review": "All 11 pages rendered and visually inspected; embedded TrueType fonts; three clickable links",
+  "requirements_gap": "Live speech recognition is not demonstrated; sample input is disclosed. YouTube upload/watch URL remains pending."
+}

@@ -5,7 +5,7 @@
 - [x] Synthetic image fixtures, discrepancies, versioned drafts and both application journeys
 - [x] Scoped consent, private resume, retention, advocacy and failure recovery
 - [x] Backend/API/provider tests, production build, runbook and capability matrix
-- [x] Final production-mode browser regression results recorded: 26 passed; 70 backend/API/provider tests passed
+- [x] Final production-mode browser regression results recorded: 26 passed; 73 backend/API/provider tests passed
 
 Original specification files remain unchanged. Live government, bank and grievance actions are never implemented. Live provider/dialect audio QA is not run and remains an explicitly documented validation limit.
 

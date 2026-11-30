@@ -6,6 +6,7 @@ A Hindi-first farmer assistance app built with Next.js, TypeScript and SQLite. I
 - **Local setup and demo script:** [Runbook](docs/RUNBOOK.md)
 - **GitHub → Azure deployment:** [Deployment guide](docs/AZURE_DEPLOYMENT.md)
 - **Verification and limitations:** [Test report](docs/TEST_REPORT.md) · [Capability matrix](docs/CAPABILITIES.md)
+- **Submission materials:** [Checklist, demo transcript and pitch deck](output/submission/SUBMISSION_README.md)
 
 ```sh
 npm ci

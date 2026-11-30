@@ -1,0 +1,47 @@
+PROJECT NAME
+Kisan Voice
+
+BUILDER
+Anku Kumar — solo entry
+
+PRIMARY THEME
+Public infrastructure and civic services
+
+ONE-LINE DESCRIPTION
+Hindi-first farmer assistance that turns a stated need into a possible support pathway, a reviewed draft and a practical next step.
+
+SHORT DESCRIPTION
+Kisan Voice helps a farmer prepare for PM-KISAN or Kisan Credit Card assistance through a guided conversation. It checks synthetic document samples, keeps discrepancies visible, prepares a reviewable draft and requests separate permissions before simulated actions. The working Azure prototype runs locally without API keys. The submitted recording uses labelled sample input; live speech recognition is not demonstrated.
+
+PROBLEM AND USERS
+Farmers may know the support they need without knowing the relevant scheme, form or evidence requirements. Missing or mismatched paperwork can make the next step unclear. Kisan Voice is designed for farmers and authorised helpers, including owner-cultivators and tenants. These problem statements come from the supplied brief and still require field validation; there are no claimed pilot results.
+
+WORKING CORE FLOW
+Anita, a fictional owner-cultivator, follows a possible PM-KISAN pathway, reviews synthetic records and a draft, gives three independent confirmations and receives one simulated receipt. Ram, a fictional farmer seeking crop credit, has a name discrepancy. His KCC packet remains provisional while he chooses a simulated document-assistance visit. Sunita, an oral tenant, retains cultivation-evidence/group assistance instead of being rejected solely for lacking ownership papers.
+
+VOICE AND ACCESSIBILITY
+The interface includes Hindi prompts, captions, push-to-talk controls, repeat, correction, pause and a labelled text/sample fallback. Optional server-side transcription and speech synthesis require provider configuration. Live Hindi/dialect audio quality has not been tested. The provided demonstration uses sample input and an explanatory AI voiceover, not live recognition or application-generated speech.
+
+DEPENDENCIES
+Next.js App Router, React, TypeScript, Tailwind CSS, Zod, SQLite and Drizzle ORM. Deterministic backend rules control screening, draft versions, consent and action attempts. Vitest, Playwright and axe support verification. Hosting uses Azure App Service Linux and GitHub Actions. Optional OpenAI speech/structured interpretation needs credentials; fixture mode does not. OCR is a labelled synthetic fixture lookup. Government, booking and referral integrations are simulators.
+
+VALIDATION
+73 backend/API/provider tests and 26 desktop/mobile browser checks passed, alongside the production build and type checking. Both synthetic journeys were verified on Azure. These checks do not establish real-world speech quality, official eligibility, document authenticity or field impact.
+
+PROPOSED LAUNCH PLAN
+1. Interview farmers and authorised CSC/bank helpers to validate preparation problems and collect baseline observations.
+2. Run a supervised usability and speech pilot on real devices, with informed consent and reviewed scheme information.
+3. Measure completion, corrections, consent comprehension, checklist usefulness and repeat visits.
+4. Pursue authorised integrations and production privacy/security controls only after partner agreements and review.
+
+BOUNDARIES
+All applicants and documents in the prototype are synthetic. No real Aadhaar, bank details, OTPs or passwords should be entered. Applications, appointments, referrals and receipts are simulated. Banks and government authorities retain all official decisions. Scheme seeds preserve the supplied 29 November 2026 review date and are not newly verified current advice.
+
+PUBLIC GITHUB
+https://github.com/ankukumarsingh82-boop/kisan-voice
+
+LIVE DEMO
+https://kisan-voice-anku82.azurewebsites.net
+
+YOUTUBE
+Pending upload of the prepared MP4. Replace this line with its real public or unlisted watch URL before submitting.

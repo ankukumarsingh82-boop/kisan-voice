@@ -1,0 +1,367 @@
+{
+  "duration": 133.2180725623583,
+  "words": 346,
+  "cues": [
+    {
+      "start": 0.256,
+      "end": 3.277,
+      "text": "Getting farm support can mean navigating unfamiliar forms,",
+      "word_start": 0,
+      "word_end": 7
+    },
+    {
+      "start": 3.712,
+      "end": 6.861,
+      "text": "checking paperwork, and making another visit when something is missing.",
+      "word_start": 8,
+      "word_end": 17
+    },
+    {
+      "start": 7.381,
+      "end": 10.744,
+      "text": "Kisan Voice helps a farmer prepare for a practical next step,",
+      "word_start": 18,
+      "word_end": 28
+    },
+    {
+      "start": 11.008,
+      "end": 12.492999999999999,
+      "text": "through a Hindi first conversation.",
+      "word_start": 29,
+      "word_end": 33
+    },
+    {
+      "start": 12.875,
+      "end": 14.360999999999999,
+      "text": "This is the actual application.",
+      "word_start": 34,
+      "word_end": 38
+    },
+    {
+      "start": 14.752,
+      "end": 16.28,
+      "text": "The prototype runs on Azure,",
+      "word_start": 39,
+      "word_end": 43
+    },
+    {
+      "start": 16.416,
+      "end": 18.883000000000003,
+      "text": "and its code starts locally without secret keys.",
+      "word_start": 44,
+      "word_end": 51
+    },
+    {
+      "start": 19.233,
+      "end": 21.699,
+      "text": "This recording uses fictional sample inputs.",
+      "word_start": 52,
+      "word_end": 57
+    },
+    {
+      "start": 22.114,
+      "end": 25.783,
+      "text": "Live microphone transcription is an optional provider integration and",
+      "word_start": 58,
+      "word_end": 66
+    },
+    {
+      "start": 25.783,
+      "end": 27.226000000000003,
+      "text": "is not being demonstrated here.",
+      "word_start": 67,
+      "word_end": 71
+    },
+    {
+      "start": 27.533,
+      "end": 31.322000000000003,
+      "text": "First, meet Anita, a fictional farmer asking about income support.",
+      "word_start": 72,
+      "word_end": 81
+    },
+    {
+      "start": 31.927,
+      "end": 34.991,
+      "text": "The app collects relevant answers one question at a time.",
+      "word_start": 82,
+      "word_end": 91
+    },
+    {
+      "start": 35.401,
+      "end": 38.208999999999996,
+      "text": "A prepared sample profile accelerates this demonstration.",
+      "word_start": 92,
+      "word_end": 98
+    },
+    {
+      "start": 38.814,
+      "end": 42.22,
+      "text": "Screening suggests a possible PM KISAN pathway,",
+      "word_start": 99,
+      "word_end": 105
+    },
+    {
+      "start": 42.356,
+      "end": 46.324,
+      "text": "subject to official verification. A possible match is not a promise of",
+      "word_start": 106,
+      "word_end": 117
+    },
+    {
+      "start": 46.324,
+      "end": 48.513,
+      "text": "eligibility or payment. With permission,",
+      "word_start": 118,
+      "word_end": 122
+    },
+    {
+      "start": 48.905,
+      "end": 50.689,
+      "text": "the app checks synthetic identity,",
+      "word_start": 123,
+      "word_end": 127
+    },
+    {
+      "start": 50.953,
+      "end": 52.864999999999995,
+      "text": "land and account reference samples.",
+      "word_start": 128,
+      "word_end": 132
+    },
+    {
+      "start": 53.3,
+      "end": 55.382999999999996,
+      "text": "Extraction is a labelled fixture lookup,",
+      "word_start": 133,
+      "word_end": 138
+    },
+    {
+      "start": 55.604,
+      "end": 58.369,
+      "text": "not general purpose OCR or identity verification.",
+      "word_start": 139,
+      "word_end": 145
+    },
+    {
+      "start": 58.997,
+      "end": 62.488,
+      "text": "The confirmed facts become an application draft that Anita can review",
+      "word_start": 146,
+      "word_end": 156
+    },
+    {
+      "start": 62.709,
+      "end": 66.741,
+      "text": "and correct. Sending this demonstration requires three different permissions:",
+      "word_start": 157,
+      "word_end": 165
+    },
+    {
+      "start": 67.133,
+      "end": 70.36800000000001,
+      "text": "confirm the details, permit the stated sharing and declarations,",
+      "word_start": 166,
+      "word_end": 174
+    },
+    {
+      "start": 70.888,
+      "end": 72.586,
+      "text": "then give final permission to send.",
+      "word_start": 175,
+      "word_end": 180
+    },
+    {
+      "start": 73.021,
+      "end": 74.976,
+      "text": "Each response applies to the current draft.",
+      "word_start": 181,
+      "word_end": 187
+    },
+    {
+      "start": 75.428,
+      "end": 77.68100000000001,
+      "text": "Changing a fact revokes the earlier permissions.",
+      "word_start": 188,
+      "word_end": 194
+    },
+    {
+      "start": 78.201,
+      "end": 80.156,
+      "text": "The result is one simulated receipt.",
+      "word_start": 195,
+      "word_end": 200
+    },
+    {
+      "start": 80.505,
+      "end": 82.24600000000001,
+      "text": "Nothing is sent to a government portal,",
+      "word_start": 201,
+      "word_end": 207
+    },
+    {
+      "start": 82.34,
+      "end": 83.825,
+      "text": "and no money is transferred.",
+      "word_start": 208,
+      "word_end": 212
+    },
+    {
+      "start": 84.302,
+      "end": 87.75,
+      "text": "Now consider Ram, a fictional farmer preparing for crop credit.",
+      "word_start": 213,
+      "word_end": 222
+    },
+    {
+      "start": 88.246,
+      "end": 90.244,
+      "text": "His identity sample says Ram Prasad,",
+      "word_start": 223,
+      "word_end": 228
+    },
+    {
+      "start": 90.465,
+      "end": 92.548,
+      "text": "while the land sample says Ram Persad.",
+      "word_start": 229,
+      "word_end": 235
+    },
+    {
+      "start": 93.281,
+      "end": 96.857,
+      "text": "Kisan Voice flags the discrepancy and keeps the application provisional.",
+      "word_start": 236,
+      "word_end": 245
+    },
+    {
+      "start": 97.365,
+      "end": 100.523,
+      "text": "It does not silently fix the evidence or present the file as",
+      "word_start": 246,
+      "word_end": 257
+    },
+    {
+      "start": 100.523,
+      "end": 104.397,
+      "text": "ready for final submission. Ram can still prepare a checklist and choose",
+      "word_start": 258,
+      "word_end": 269
+    },
+    {
+      "start": 104.405,
+      "end": 106.18900000000001,
+      "text": "a simulated document assistance visit.",
+      "word_start": 270,
+      "word_end": 274
+    },
+    {
+      "start": 106.667,
+      "end": 108.62100000000001,
+      "text": "The unresolved issue stays in his packet.",
+      "word_start": 275,
+      "word_end": 281
+    },
+    {
+      "start": 108.996,
+      "end": 111.676,
+      "text": "A tenant farmer also retains an assistance pathway,",
+      "word_start": 282,
+      "word_end": 289
+    },
+    {
+      "start": 111.812,
+      "end": 114.492,
+      "text": "rather than being rejected only for lacking ownership papers.",
+      "word_start": 290,
+      "word_end": 298
+    },
+    {
+      "start": 115.097,
+      "end": 118.767,
+      "text": "The prototype has passed seventy three backend and provider tests and",
+      "word_start": 299,
+      "word_end": 309
+    },
+    {
+      "start": 118.767,
+      "end": 120.87100000000001,
+      "text": "twenty six browser checks. Next,",
+      "word_start": 310,
+      "word_end": 314
+    },
+    {
+      "start": 121.135,
+      "end": 124.96690000000001,
+      "text": "we would validate the language and paperwork flow with farmers and authorised",
+      "word_start": 315,
+      "word_end": 326
+    },
+    {
+      "start": 124.975,
+      "end": 127.271,
+      "text": "helpers, then pursue permitted integrations.",
+      "word_start": 327,
+      "word_end": 331
+    },
+    {
+      "start": 128.047,
+      "end": 129.746,
+      "text": "Kisan Voice prepares the next step;",
+      "word_start": 332,
+      "word_end": 337
+    },
+    {
+      "start": 130.01,
+      "end": 132.732,
+      "text": "banks and government authorities still make the decisions.",
+      "word_start": 338,
+      "word_end": 345
+    }
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "title": "A clearer next step"
+    },
+    {
+      "start": 27.53,
+      "title": "Meet Anita"
+    },
+    {
+      "start": 38.81,
+      "title": "A possible pathway"
+    },
+    {
+      "start": 47.83,
+      "title": "Check the samples"
+    },
+    {
+      "start": 59.0,
+      "title": "Review the draft"
+    },
+    {
+      "start": 63.8,
+      "title": "Three permissions"
+    },
+    {
+      "start": 78.2,
+      "title": "One demo receipt"
+    },
+    {
+      "start": 84.3,
+      "title": "Meet Ram"
+    },
+    {
+      "start": 93.3,
+      "title": "A provisional packet"
+    },
+    {
+      "start": 102.1,
+      "title": "Prepare for a visit"
+    },
+    {
+      "start": 109.0,
+      "title": "A tenant pathway"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "video": "Kisan_Voice_Demo.mp4",
+  "runtime_seconds": 136.24,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 25,
+  "narration": {
+    "provider": "HeyGen Voice",
+    "voice": "Aman - Crisp & Methodical",
+    "voice_id": "48c9761b1fdb48678e5f351ffc464253",
+    "seconds": 133.2180725623583,
+    "speed": 1.0,
+    "listening_review": "not_performed",
+    "gain_db": -2
+  },
+  "source": "Actual local application UI recording, with labelled seeded fictional profiles. Setup is trimmed; recorded actions are 1x.",
+  "disclosures": [
+    "Sample input; live ASR is not demonstrated",
+    "Synthetic document fixture extraction",
+    "Simulated submissions and appointments"
+  ],
+  "captions": "Burned in, with an aligned SRT sidecar. Disable duplicate player captions when watching the burned-in version.",
+  "review": "Caption alignment uses returned word timestamps; all 346 words match the approved script. Audible quality was not checked by listening.",
+  "measured_container_duration_seconds": 136.22
+}

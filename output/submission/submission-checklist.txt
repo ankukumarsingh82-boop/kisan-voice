@@ -1,0 +1,23 @@
+KISAN VOICE — FINAL SUBMISSION CHECKLIST
+
+READY
+[x] Public GitHub: https://github.com/ankukumarsingh82-boop/kisan-voice
+[x] Tracked files/history scanned for common credentials and private env/runtime files.
+[x] Fixture-mode setup documented; no runtime API keys required.
+[x] Pitch deck: Kisan_Voice_Pitch_Deck.pdf (11 slides).
+[x] Demonstration MP4 prepared: Kisan_Voice_Demo.mp4 (approximately 2:16, under 3 minutes).
+[x] Exact narration transcript, aligned captions, title/description and project text supplied.
+[x] Live Azure demo: https://kisan-voice-anku82.azurewebsites.net
+[x] Sample inputs, synthetic documents and simulated actions disclosed.
+
+YOUR FINAL STEPS
+[ ] Preview the whole MP4 with sound. Audible quality has not been checked by agent listening.
+[ ] Upload the MP4 to YouTube as Public or Unlisted; wait for processing.
+[ ] Open the resulting watch URL while signed out and paste that actual URL in the form.
+[ ] Upload the pitch deck PDF and paste the GitHub/live links.
+[ ] Select one theme: suggested Public infrastructure and civic services.
+[ ] Check the submission portal's current deadline/availability. The screenshot shows Round 2 closed.
+[ ] Review the form once before the single final submission. No portal submission has been made here.
+
+KNOWN REQUIREMENT GAP
+The brief asks for a voice-first working flow. The submitted recording demonstrates the explicitly labelled sample-input fallback, not live speech recognition. Optional speech adapters are implemented but disabled in the hosted demo and not validated with live microphone/Hindi/dialect input. Do not describe the video as proof of a live voice-first flow.

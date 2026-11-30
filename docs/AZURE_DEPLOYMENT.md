@@ -1,6 +1,6 @@
 # Azure deployment
 
-Repository: https://github.com/ankukumarsingh82-boop/kisan-voice (private).
+Repository: https://github.com/ankukumarsingh82-boop/kisan-voice (public).
 
 Application: https://kisan-voice-anku82.azurewebsites.net
 

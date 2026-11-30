@@ -1,0 +1,179 @@
+1
+00:00:00,256 --> 00:00:03,277
+Getting farm support can mean navigating unfamiliar forms,
+
+2
+00:00:03,712 --> 00:00:06,861
+checking paperwork, and making another visit when something is missing.
+
+3
+00:00:07,381 --> 00:00:10,744
+Kisan Voice helps a farmer prepare for a practical next step,
+
+4
+00:00:11,008 --> 00:00:12,493
+through a Hindi first conversation.
+
+5
+00:00:12,875 --> 00:00:14,361
+This is the actual application.
+
+6
+00:00:14,752 --> 00:00:16,280
+The prototype runs on Azure,
+
+7
+00:00:16,416 --> 00:00:18,883
+and its code starts locally without secret keys.
+
+8
+00:00:19,233 --> 00:00:21,699
+This recording uses fictional sample inputs.
+
+9
+00:00:22,114 --> 00:00:25,783
+Live microphone transcription is an optional provider integration and
+
+10
+00:00:25,783 --> 00:00:27,226
+is not being demonstrated here.
+
+11
+00:00:27,533 --> 00:00:31,322
+First, meet Anita, a fictional farmer asking about income support.
+
+12
+00:00:31,927 --> 00:00:34,991
+The app collects relevant answers one question at a time.
+
+13
+00:00:35,401 --> 00:00:38,209
+A prepared sample profile accelerates this demonstration.
+
+14
+00:00:38,814 --> 00:00:42,220
+Screening suggests a possible PM KISAN pathway,
+
+15
+00:00:42,356 --> 00:00:46,324
+subject to official verification. A possible match is not a promise of
+
+16
+00:00:46,324 --> 00:00:48,513
+eligibility or payment. With permission,
+
+17
+00:00:48,905 --> 00:00:50,689
+the app checks synthetic identity,
+
+18
+00:00:50,953 --> 00:00:52,865
+land and account reference samples.
+
+19
+00:00:53,300 --> 00:00:55,383
+Extraction is a labelled fixture lookup,
+
+20
+00:00:55,604 --> 00:00:58,369
+not general purpose OCR or identity verification.
+
+21
+00:00:58,997 --> 00:01:02,488
+The confirmed facts become an application draft that Anita can review
+
+22
+00:01:02,709 --> 00:01:06,741
+and correct. Sending this demonstration requires three different permissions:
+
+23
+00:01:07,133 --> 00:01:10,368
+confirm the details, permit the stated sharing and declarations,
+
+24
+00:01:10,888 --> 00:01:12,586
+then give final permission to send.
+
+25
+00:01:13,021 --> 00:01:14,976
+Each response applies to the current draft.
+
+26
+00:01:15,428 --> 00:01:17,681
+Changing a fact revokes the earlier permissions.
+
+27
+00:01:18,201 --> 00:01:20,156
+The result is one simulated receipt.
+
+28
+00:01:20,505 --> 00:01:22,246
+Nothing is sent to a government portal,
+
+29
+00:01:22,340 --> 00:01:23,825
+and no money is transferred.
+
+30
+00:01:24,302 --> 00:01:27,750
+Now consider Ram, a fictional farmer preparing for crop credit.
+
+31
+00:01:28,246 --> 00:01:30,244
+His identity sample says Ram Prasad,
+
+32
+00:01:30,465 --> 00:01:32,548
+while the land sample says Ram Persad.
+
+33
+00:01:33,281 --> 00:01:36,857
+Kisan Voice flags the discrepancy and keeps the application provisional.
+
+34
+00:01:37,365 --> 00:01:40,523
+It does not silently fix the evidence or present the file as
+
+35
+00:01:40,523 --> 00:01:44,397
+ready for final submission. Ram can still prepare a checklist and choose
+
+36
+00:01:44,405 --> 00:01:46,189
+a simulated document assistance visit.
+
+37
+00:01:46,667 --> 00:01:48,621
+The unresolved issue stays in his packet.
+
+38
+00:01:48,996 --> 00:01:51,676
+A tenant farmer also retains an assistance pathway,
+
+39
+00:01:51,812 --> 00:01:54,492
+rather than being rejected only for lacking ownership papers.
+
+40
+00:01:55,097 --> 00:01:58,767
+The prototype has passed seventy three backend and provider tests and
+
+41
+00:01:58,767 --> 00:02:00,871
+twenty six browser checks. Next,
+
+42
+00:02:01,135 --> 00:02:04,967
+we would validate the language and paperwork flow with farmers and authorised
+
+43
+00:02:04,975 --> 00:02:07,271
+helpers, then pursue permitted integrations.
+
+44
+00:02:08,047 --> 00:02:09,746
+Kisan Voice prepares the next step;
+
+45
+00:02:10,010 --> 00:02:12,732
+banks and government authorities still make the decisions.

@@ -1,0 +1,20 @@
+KISAN VOICE — PRODUCT DEMONSTRATION TRANSCRIPT
+Submission by Anku Kumar | Build for Bharat
+
+Recording disclosure: This walkthrough shows the real application using clearly labelled fictional sample inputs. It does not demonstrate live speech recognition. All documents, applications, appointments and receipts are synthetic or simulated.
+
+Getting farm support can mean navigating unfamiliar forms, checking paperwork, and making another visit when something is missing. Kisan Voice helps a farmer prepare for a practical next step, through a Hindi-first conversation.
+
+This is the actual application. The prototype runs on Azure, and its code starts locally without secret keys. This recording uses fictional sample inputs. Live microphone transcription is an optional provider integration and is not being demonstrated here.
+
+First, meet Anita, a fictional farmer asking about income support. The app collects relevant answers one question at a time. A prepared sample profile accelerates this demonstration. Screening suggests a possible PM-KISAN pathway, subject to official verification. A possible match is not a promise of eligibility or payment.
+
+With permission, the app checks synthetic identity, land and account-reference samples. Extraction is a labelled fixture lookup, not general-purpose OCR or identity verification. The confirmed facts become an application draft that Anita can review and correct.
+
+Sending this demonstration requires three different permissions: confirm the details, permit the stated sharing and declarations, then give final permission to send. Each response applies to the current draft. Changing a fact revokes the earlier permissions. The result is one simulated receipt. Nothing is sent to a government portal, and no money is transferred.
+
+Now consider Ram, a fictional farmer preparing for crop credit. His identity sample says Ram Prasad, while the land sample says Ram Persad. Kisan Voice flags the discrepancy and keeps the application provisional. It does not silently fix the evidence or present the file as ready for final submission.
+
+Ram can still prepare a checklist and choose a simulated document-assistance visit. The unresolved issue stays in his packet. A tenant farmer also retains an assistance pathway, rather than being rejected only for lacking ownership papers.
+
+The prototype has passed seventy-three backend and provider tests and twenty-six browser checks. Next, we would validate the language and paperwork flow with farmers and authorised helpers, then pursue permitted integrations. Kisan Voice prepares the next step; banks and government authorities still make the decisions.
