@@ -498,7 +498,9 @@ export default function VoiceHome() {
           pauseStream: async () => {},
           redemptionMs: 1000,
           preSpeechPadMs: 400,
-          minSpeechMs: 180,
+          // A natural Hindi “हाँ” can be only 240 ms including silence.
+          // Prompt completion and explicit transcription, not length, grant consent.
+          minSpeechMs: 64,
           submitUserSpeechOnPause: true,
           onSpeechRealStart: () => {
             if (!active.current) return;

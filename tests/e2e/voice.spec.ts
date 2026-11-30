@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { readFileSync } from "node:fs";
 async function seed(page: Page, profile = "ANITA_ONLINE") {
   await page.goto("/");
   await page.request.post("/api/session", { data: {} });
@@ -92,4 +93,58 @@ test("spoken controller books a provisional visit; pause privately gates reload"
   await expect(
     page.getByRole("button", { name: "निजी जगह में बात जारी करें" }),
   ).toBeVisible();
+});
+test("self-hosted VAD retains a short recorded Hindi affirmation", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.addScriptTag({ url: "/voice-assets/ort.wasm.min.js" });
+  await page.addScriptTag({ url: "/voice-assets/bundle.min.js" });
+  const base64 = readFileSync("tests/fixtures/short-hindi-yes.wav").toString(
+    "base64",
+  );
+  const segments = await page.evaluate(async (data) => {
+    const scope = window as unknown as {
+      vad: {
+        MicVAD: {
+          new: (
+            options: unknown,
+          ) => Promise<{
+            start: () => Promise<void>;
+            processFrame: (frame: Float32Array) => Promise<void>;
+            destroy: () => Promise<void>;
+          }>;
+        };
+      };
+    };
+    const context = new AudioContext();
+    const dest = context.createMediaStreamDestination();
+    let count = 0;
+    const vad = await scope.vad.MicVAD.new({
+      model: "v5",
+      baseAssetPath: "/voice-assets/",
+      onnxWASMBasePath: "/voice-assets/",
+      startOnLoad: false,
+      audioContext: context,
+      getStream: async () => dest.stream,
+      minSpeechMs: 64,
+      redemptionMs: 1000,
+      preSpeechPadMs: 400,
+      onSpeechEnd: () => {
+        count++;
+      },
+    });
+    await vad.start();
+    const bytes = Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
+    const samples = new DataView(bytes.buffer);
+    const audio = new Float32Array(16000 + (bytes.length - 44) / 2 + 16000);
+    for (let i = 44; i < bytes.length; i += 2)
+      audio[16000 + (i - 44) / 2] = samples.getInt16(i, true) / 32768;
+    for (let i = 0; i + 512 <= audio.length; i += 512)
+      await vad.processFrame(audio.slice(i, i + 512));
+    await vad.destroy();
+    await context.close();
+    return count;
+  }, base64);
+  expect(segments).toBe(1);
 });

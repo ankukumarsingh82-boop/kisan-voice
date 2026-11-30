@@ -8,7 +8,7 @@ Environment: macOS ARM64, Node 20.18.3, Next.js 16.4.6, Vitest 4.1.12, Playwrigh
 - `npm run typecheck`: **passed**.
 - `npm run build`: **passed** (optimized production build).
 - `npm audit`: **0 known vulnerabilities** in the resolved dependency tree at verification time.
-- Production-mode browser suite: **34 passed**. Desktop and mobile cover both original journeys plus the voice home, conversational text fallback, camera refusal, upload offering, accessibility and private resume. Provider-dependent hardware quality is evaluated separately below.
+- Production-mode browser suite: **36 passed**. Desktop and mobile cover both original journeys plus the voice home, conversational text fallback, camera refusal, upload offering, accessibility and private resume. Provider-dependent hardware quality is evaluated separately below.
 
 ## Specification 08 mapping
 
@@ -75,7 +75,7 @@ No result above implies a real application, booking, complaint, benefit approval
 
 ## Voice-led upgrade
 
-The default page is a conversation; the existing helper UI moved to `/details`. Added tests cover voice-bound permission playback, early/interrupted completion refusal, request replay, stale live transcription, new-photo/PDF preparation, asynchronous extraction and user confirmation, case isolation, voice-directed camera commands, tenant referrals, provisional appointments and rescheduling. The 26 original browser regressions remain; 8 new desktop/mobile checks exercise the default conversation page. Automated suites require no provider keys or external calls.
+The default page is a conversation; the existing helper UI moved to `/details`. Added tests cover voice-bound permission playback, early/interrupted completion refusal, request replay, stale live transcription, new-photo/PDF preparation, asynchronous extraction and user confirmation, case isolation, voice-directed camera commands, tenant referrals, provisional appointments and rescheduling. The 26 original browser regressions remain; 10 new desktop/mobile checks exercise the default conversation page. Automated suites require no provider keys or external calls.
 
 Self-hosted VAD was separately started in Chromium with a granted test microphone stream; the app synthesized its actual prompt and returned to listening without another click. This is a browser/service integration check, not human microphone QA. Live speech and media results are recorded separately from the automated test counts.
 
