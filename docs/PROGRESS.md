@@ -8,3 +8,7 @@
 - [x] Final production-mode browser regression results recorded: 26 passed; 70 backend/API/provider tests passed
 
 Original specification files remain unchanged. Live government, bank and grievance actions are never implemented. Live provider/dialect audio QA is not run and remains an explicitly documented validation limit.
+
+- [x] Private GitHub repository created and source pushed.
+- [x] GitHub Actions → Azure App Service deployment passed.
+- [x] Both synthetic journeys and HTTPS/session safeguards verified on the deployed endpoint.

@@ -11,7 +11,7 @@ Application: https://kisan-voice-anku82.azurewebsites.net
 - Linux web app: `kisan-voice-anku82`, Node.js 22 LTS.
 - Reuses the existing B1 plan `asp-cbse-complete-lab` in `rg-cbse-complete-lab`. No new compute plan or changes to existing applications are required. The applications share that plan's capacity.
 - Deployment identity: `id-kisan-voice-github`, with Website Contributor scoped only to the Kisan Voice web app.
-- GitHub federation trusts only this repository's `main` branch. OIDC uses short-lived tokens; no Azure client secret or publish password is stored.
+- GitHub federation trusts only this repository's `main` branch, using the immutable subject `repo:ankukumarsingh82-boop@249659337/kisan-voice@1477883813:ref:refs/heads/main`. OIDC uses short-lived tokens; no Azure client secret or publish password is stored.
 
 ## Continuous deployment
 
@@ -49,3 +49,18 @@ View deployments in the repository's Actions tab and runtime configuration in th
 To remove this deployment later, remove only the `rg-kisan-voice` resource group and this repository's deployment configuration. Do not delete or modify the shared `asp-cbse-complete-lab` plan or its resource group as part of Kisan Voice cleanup.
 
 The repository also retains the original numbered product specifications. Use `docs/RUNBOOK.md` for local setup, optional provider configuration and the judge script; hosted deployment does not make fixture speech or OCR real.
+
+## Verified deployment
+
+Verified on 30 November 2026 at 19:05 IST:
+
+- [GitHub Actions deployment](https://github.com/ankukumarsingh82-boop/kisan-voice/actions/runs/46427642429): successful build and Azure deployment for commit `00bdc33ba040d4853fe2bc215e425304a4507b83`.
+- Linux CI: all 73 backend/API/provider tests, 26 desktop/mobile browser tests, type checking and production build passed.
+- Public HTTPS health endpoint returned `status: ok` and `mode: demo`.
+- Remote Anita journey reached `simulated_submitted` with one receipt; a repeated submission returned the same result.
+- Remote Ram journey reached `visit_booked` while preserving the unresolved document discrepancy.
+- Secure session cookies were verified over HTTPS. Hosted operator endpoints returned 403.
+- Temporary remote smoke-test sessions were cleared after verification.
+- The deployed landing page was visually checked in the in-app browser.
+
+The initial identity setup was updated for GitHub's immutable OIDC subject format, and the app passed startup after the first deployment package was mounted. No application code bypass or basic-auth fallback was used.

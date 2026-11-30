@@ -75,3 +75,5 @@ No result above implies a real application, booking, complaint, benefit approval
 ## Azure deployment changes
 
 Added three API regressions for HTTPS proxy origin validation/Secure cookies, hosted operator disablement, and unauthenticated database health. All 73 backend/API/provider tests and the standalone build pass locally. The GitHub workflow repeats the full checks on Linux/Node 22 before deploying. Deployment verification is recorded in `docs/AZURE_DEPLOYMENT.md`.
+
+Azure verification completed: the GitHub Actions Linux pipeline passed all 73 backend/API/provider tests and 26 browser tests. Both remote synthetic journeys, duplicate-send protection, discrepancy retention, Secure cookies, the health endpoint and disabled hosted operator access passed. See `docs/AZURE_DEPLOYMENT.md` for the deployment/run link.
