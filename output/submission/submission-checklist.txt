@@ -20,4 +20,4 @@ YOUR FINAL STEPS
 [ ] Review the form once before the single final submission. No portal submission has been made here.
 
 KNOWN REQUIREMENT GAP
-The brief asks for a voice-first working flow. The submitted recording demonstrates the explicitly labelled sample-input fallback, not live speech recognition. Optional speech adapters are implemented but disabled in the hosted demo and not validated with live microphone/Hindi/dialect input. Do not describe the video as proof of a live voice-first flow.
+The brief asks for a voice-first working flow. The submitted recording demonstrates the explicitly labelled sample-input fallback, not live speech recognition. Sarvam speech and document services are configured, but the hosted voice flow is still under validation and has not passed human microphone/Hindi/dialect QA. Do not describe the video as proof of a live voice-first flow.

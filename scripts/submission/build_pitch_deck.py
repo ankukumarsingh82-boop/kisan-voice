@@ -122,7 +122,7 @@ columns=[(56,'INTERFACE','Next.js · React · TypeScript\nResponsive conversatio
 for x,head,body in columns:
     text(head,x,242,17,'Bold',GREEN);rect(x,283,338,3,GOLD);lines(body,x,319,338,24)
 rect(56,521,1168,115,PALE)
-lines('Optional server-side OpenAI speech and structured interpretation need credentials. They are not enabled in this hosted demo. OCR is a synthetic fixture lookup. Government, booking and referral adapters are simulators.',78,540,1120,22)
+lines('Sarvam speech, structured interpretation and Document AI require server credentials. They are configured on Azure; the live flow remains under validation. The prepared recording uses sample input. Government, booking and referral adapters are simulators.',78,540,1120,22)
 end()
 
 base(8,'Trust and control');title('Permission belongs to the current draft.')
