@@ -48,13 +48,23 @@ export async function sarvamCall(path: string, init: RequestInit = {}) {
       .run(hour);
   })();
   try {
-    const response = await fetch(`https://api.sarvam.ai${path}`, {
-      ...init,
-      headers: { "api-subscription-key": key, ...init.headers },
-      signal: init.signal
-        ? AbortSignal.any([init.signal, AbortSignal.timeout(30000)])
-        : AbortSignal.timeout(30000),
-    });
+    const send = () =>
+      fetch(`https://api.sarvam.ai${path}`, {
+        ...init,
+        headers: { "api-subscription-key": key, ...init.headers },
+        signal: init.signal
+          ? AbortSignal.any([init.signal, AbortSignal.timeout(30000)])
+          : AbortSignal.timeout(30000),
+      });
+    let response: Response;
+    try {
+      response = await send();
+    } catch (error) {
+      if (init.signal?.aborted) throw error;
+      // STT/TTS are read operations; extraction carries its persisted idempotency key.
+      // Retry one transport failure, never an authentication or provider HTTP error.
+      response = await send();
+    }
     if (!response.ok)
       throw new DomainError(
         response.status === 429 ? "rate_limited" : "provider_unavailable",

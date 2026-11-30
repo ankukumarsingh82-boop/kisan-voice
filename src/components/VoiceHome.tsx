@@ -218,6 +218,7 @@ export default function VoiceHome() {
       player.current = source;
       source.onended = () => {
         if (player.current === source) player.current = null;
+        if (active.current && !textOnly.current) setPhase("listening");
       };
       source.start();
     } catch {}

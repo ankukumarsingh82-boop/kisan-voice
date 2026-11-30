@@ -12,7 +12,23 @@ import { agentInstruction } from "../src/server/agent-view";
 import { PDFDocument } from "pdf-lib";
 import { prepareDocument } from "../src/server/uploads";
 import { readFileSync } from "node:fs";
+import { sarvamSpeak } from "../src/server/sarvam";
 let cookie = "";
+it("retries one transient speech transport failure without changing the prompt", async () => {
+  vi.stubEnv("SARVAM_API_KEY", "test-only");
+  vi.stubEnv("VOICE_PROVIDER", "sarvam");
+  const response = wave();
+  const mock = vi
+    .spyOn(globalThis, "fetch")
+    .mockRejectedValueOnce(new TypeError("network"))
+    .mockResolvedValueOnce(
+      Response.json({ audios: [response.toString("base64")] }),
+    );
+  expect((await sarvamSpeak("यह काल्पनिक डेमो है।")).audio.length).toBe(
+    response.length,
+  );
+  expect(mock).toHaveBeenCalledTimes(2);
+});
 async function request(path: string, body?: unknown) {
   const response = await (body === undefined ? GET : POST)(
     new NextRequest(`http://localhost:3000/api/${path}`, {

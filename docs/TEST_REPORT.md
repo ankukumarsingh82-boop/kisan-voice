@@ -4,7 +4,7 @@ Environment: macOS ARM64, Node 20.18.3, Next.js 16.4.6, Vitest 4.1.12, Playwrigh
 
 ## Verification results
 
-- `npm test`: **88 passed**, 4 files. Includes domain, route-handler integration, shared conversational controller, asynchronous OCR, and provider contract tests using mocked HTTP transport.
+- `npm test`: **89 passed**, 4 files. Includes domain, route-handler integration, shared conversational controller, asynchronous OCR, and provider contract tests using mocked HTTP transport.
 - `npm run typecheck`: **passed**.
 - `npm run build`: **passed** (optimized production build).
 - `npm audit`: **0 known vulnerabilities** in the resolved dependency tree at verification time.
